@@ -1,0 +1,53 @@
+services:
+  database:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: aqms
+      MYSQL_USER: aqms
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ChangeMe_AQMS_2026}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-ChangeMe_Root_2026}
+    volumes:
+      - aqms_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-ChangeMe_Root_2026}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [aqms]
+
+  api:
+    build:
+      context: ./AqmsApp
+      dockerfile: Nusakarya.AQMS.API/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Provider: MySql
+      ConnectionStrings__Default: Server=database;Port=3306;Database=aqms;User=aqms;Password=${MYSQL_PASSWORD:-ChangeMe_AQMS_2026}
+      Jwt__Key: ${JWT_KEY:-CHANGE-THIS-TO-A-RANDOM-64-CHARACTER-PRODUCTION-SECRET}
+      Cors__Origins__0: ${PUBLIC_URL:-http://localhost:3000}
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "5273:8080"
+    networks: [aqms]
+
+  frontend:
+    build:
+      context: ./Frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${API_PUBLIC_URL:-http://localhost:5273}
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "3000:3000"
+    networks: [aqms]
+
+volumes:
+  aqms_mysql:
+
+networks:
+  aqms:
+    driver: bridge

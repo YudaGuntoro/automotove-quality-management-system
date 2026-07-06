@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/.next/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/App_Data/uploads/
+.env
+*.user
+*.log
+.vs/
+.idea/

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.20" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nusakarya.AQMS.Domain\Nusakarya.AQMS.Domain.csproj" />
+    <ProjectReference Include="..\Nusakarya.AQMS.Application\Nusakarya.AQMS.Application.csproj" />
+    <ProjectReference Include="..\Nusakarya.AQMS.Infrastructure\Nusakarya.AQMS.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

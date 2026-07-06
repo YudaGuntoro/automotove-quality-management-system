@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Nusakarya.AQMS.API/Nusakarya.AQMS.API.csproj" />
+  <Project Path="Nusakarya.AQMS.Application/Nusakarya.AQMS.Application.csproj" />
+  <Project Path="Nusakarya.AQMS.Domain/Nusakarya.AQMS.Domain.csproj" />
+  <Project Path="Nusakarya.AQMS.Infrastructure/Nusakarya.AQMS.Infrastructure.csproj" />
+  <Project Path="Nusakarya.AQMS.Tests/Nusakarya.AQMS.Tests.csproj" />
+</Solution>

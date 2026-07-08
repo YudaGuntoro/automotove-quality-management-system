@@ -36,7 +36,7 @@ Development users:
 
 | Role | Username | Password |
 |---|---|---|
-| Administrator | `admin` | `Admin@123` |
+| Administrator | `admin` | `admin123` |
 | Quality manager | `quality.manager` | `Quality@123` |
 | Auditor | `auditor` | `Auditor@123` |
 | Operator | `operator` | `Operator@123` |

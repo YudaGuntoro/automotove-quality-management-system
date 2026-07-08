@@ -65,7 +65,7 @@ public sealed class AqmsSystemTests
     }
 
     [Theory]
-    [InlineData("Admin@123")]
+    [InlineData("admin123")]
     [InlineData("Quality@123")]
     public void Password_hash_is_salted_and_verifiable(string password)
     {

@@ -66,13 +66,27 @@ public static class DatabaseSeeder
     public static async Task SeedAsync(AqmsDbContext db, CancellationToken ct = default)
     {
         await db.Database.EnsureCreatedAsync(ct);
-        if (!await db.Users.AnyAsync(ct))
+        var hasUsers = await db.Users.AnyAsync(ct);
+        if (!hasUsers)
         {
             db.Users.AddRange(
-                User("admin", "Admin@123", "System Administrator", "ADMIN", "IT"),
+                User("admin", "admin123", "System Administrator", "ADMIN", "IT"),
                 User("quality.manager", "Quality@123", "Quality Manager", "QUALITY_MANAGER", "Quality"),
                 User("auditor", "Auditor@123", "Lead Internal Auditor", "AUDITOR", "QMS"),
                 User("operator", "Operator@123", "Production Operator", "OPERATOR", "Production"));
+        }
+        else
+        {
+            var admin = await db.Users.FirstOrDefaultAsync(x => x.Username == "admin", ct);
+            if (admin is null)
+            {
+                db.Users.Add(User("admin", "admin123", "System Administrator", "ADMIN", "IT"));
+            }
+            else if (!VerifyPassword("admin123", admin.PasswordHash))
+            {
+                admin.PasswordHash = Hash("admin123");
+                admin.UpdatedAt = DateTime.UtcNow;
+            }
         }
 
         if (!await db.Sites.AnyAsync(ct))

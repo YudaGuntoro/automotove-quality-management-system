@@ -195,9 +195,6 @@ export default function SignInPage() {
               </button>
             </div>
           </form>
-          <div className="mt-5 rounded-lg bg-gray-50 px-4 py-3 text-xs leading-5 text-gray-500 dark:bg-gray-800/70 dark:text-gray-400">
-            Development login: <b>admin</b> / <b>Admin@123</b>
-          </div>
         </div>
 
         <p className="mt-6 text-center text-xs text-gray-500 dark:text-gray-500">Nusakarya Digital Solution</p>
